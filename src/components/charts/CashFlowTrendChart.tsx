@@ -18,6 +18,7 @@ import {
   formatCompactMetric,
 } from './chartUtils';
 import { TimeframeSelector } from './TimeframeSelector';
+import { CashFlowDayModal } from './CashFlowDayModal';
 
 interface CashFlowTrendChartProps {
   transactions: TransactionItem[];
@@ -39,6 +40,7 @@ export const CashFlowTrendChart: React.FC<CashFlowTrendChartProps> = ({
     };
   });
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [selectedBucketKey, setSelectedBucketKey] = useState<string | null>(null);
 
   // Generate buckets for selected timeframe
   const allTxDates = transactions.map((t) => t.date);
@@ -53,11 +55,13 @@ export const CashFlowTrendChart: React.FC<CashFlowTrendChartProps> = ({
     let inflow = 0;
     let outflow = 0;
     let count = 0;
+    const items: TransactionItem[] = [];
 
     transactions.forEach((tx) => {
       const iso = normalizeDateToISO(tx.date);
       if (isDateInBucket(iso, bucket.key)) {
         count++;
+        items.push(tx);
         const amt = Number(tx.amount) || 0;
         if (tx.type === 'income') {
           inflow += amt;
@@ -73,6 +77,7 @@ export const CashFlowTrendChart: React.FC<CashFlowTrendChartProps> = ({
       outflow,
       net: inflow - outflow,
       count,
+      items,
     };
   });
 
@@ -106,6 +111,9 @@ export const CashFlowTrendChart: React.FC<CashFlowTrendChartProps> = ({
   const barWidth = Math.max(2.5, Math.min(Math.floor((colWidth - barGap - 2) / 2), maxBarWidth));
 
   const activeBucket = hoveredIndex !== null ? bucketData[hoveredIndex] : null;
+  const selectedBucket = selectedBucketKey
+    ? bucketData.find((b) => b.key === selectedBucketKey) ?? null
+    : null;
 
   return (
     <div
@@ -438,9 +446,19 @@ export const CashFlowTrendChart: React.FC<CashFlowTrendChartProps> = ({
             return (
               <g
                 key={b.key}
-                style={{ cursor: 'pointer' }}
+                role="button"
+                tabIndex={0}
+                aria-label={`${b.fullLabel}, ${b.count} transactions`}
+                style={{ cursor: 'pointer', outline: 'none' }}
                 onMouseEnter={() => setHoveredIndex(idx)}
                 onMouseLeave={() => setHoveredIndex(null)}
+                onClick={() => setSelectedBucketKey(b.key)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedBucketKey(b.key);
+                  }
+                }}
               >
                 {/* Hover trigger column rect */}
                 <rect
@@ -558,6 +576,12 @@ export const CashFlowTrendChart: React.FC<CashFlowTrendChartProps> = ({
           No cash flow records found in this timeframe ({timeframe}).
         </div>
       )}
+
+      <CashFlowDayModal
+        bucket={selectedBucket}
+        onClose={() => setSelectedBucketKey(null)}
+        onOpenAddTx={onOpenAddTx}
+      />
     </div>
   );
 };
