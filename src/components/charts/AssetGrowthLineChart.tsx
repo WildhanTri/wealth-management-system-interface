@@ -42,6 +42,8 @@ export const AssetGrowthLineChart: React.FC<AssetGrowthLineChartProps> = ({
     let cutoffDate = new Date();
     if (timeframe === '7D') {
       cutoffDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 7);
+    } else if (timeframe === 'MTD') {
+      cutoffDate = new Date(now.getFullYear(), now.getMonth(), 1);
     } else if (timeframe === '1M') {
       cutoffDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 30);
     } else if (timeframe === 'YTD') {

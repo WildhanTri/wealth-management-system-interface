@@ -5,13 +5,17 @@ interface TimeframeSelectorProps {
   value: ChartTimeframe;
   onChange: (timeframe: ChartTimeframe) => void;
   size?: 'sm' | 'md';
+  showCustom?: boolean;
 }
 
 export const TimeframeSelector: React.FC<TimeframeSelectorProps> = ({
   value,
   onChange,
   size = 'sm',
+  showCustom = false,
 }) => {
+  const options = showCustom ? TIMEFRAME_OPTIONS : TIMEFRAME_OPTIONS.filter((opt) => opt.value !== 'CUSTOM');
+
   return (
     <div
       style={{
@@ -22,11 +26,12 @@ export const TimeframeSelector: React.FC<TimeframeSelectorProps> = ({
         borderRadius: '8px',
         border: '1px solid var(--border-light)',
         gap: '2px',
+        flexWrap: 'wrap',
       }}
       role="group"
       aria-label="Select chart timeframe"
     >
-      {TIMEFRAME_OPTIONS.map((opt) => {
+      {options.map((opt) => {
         const isActive = value === opt.value;
         return (
           <button

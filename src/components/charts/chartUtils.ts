@@ -1,12 +1,19 @@
-export type ChartTimeframe = '7D' | '1M' | 'YTD' | '1Y' | '5Y' | 'ALL';
+export type ChartTimeframe = '7D' | 'MTD' | '1M' | 'YTD' | '1Y' | '5Y' | 'ALL' | 'CUSTOM';
+
+export interface CustomDateRange {
+  startDate: string; // YYYY-MM-DD
+  endDate: string; // YYYY-MM-DD
+}
 
 export const TIMEFRAME_OPTIONS: { label: string; value: ChartTimeframe; title: string }[] = [
   { label: '7D', value: '7D', title: 'Last 7 Days' },
+  { label: 'MTD', value: 'MTD', title: 'Month to Date' },
   { label: '1M', value: '1M', title: 'Last 1 Month' },
   { label: 'YTD', value: 'YTD', title: 'Year to Date' },
   { label: '1Y', value: '1Y', title: 'Last 1 Year' },
   { label: '5Y', value: '5Y', title: 'Last 5 Years' },
   { label: 'ALL', value: 'ALL', title: 'All Time' },
+  { label: 'Custom', value: 'CUSTOM', title: 'Custom Date Range' },
 ];
 
 export interface DateBucket {
@@ -89,11 +96,25 @@ export function normalizeDateToISO(val?: string): string {
 }
 
 /**
+ * Formats a Date object into YYYY-MM-DD using local calendar fields.
+ */
+export function formatLocalDateISO(d: Date): string {
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+/**
  * Generates daily date buckets for the selected timeframe.
  * Every bucket represents a specific day (YYYY-MM-DD), ensuring daily resolution
  * even for 5Y, 1Y, YTD, and ALL timeframes.
  */
-export function generateBucketsForTimeframe(timeframe: ChartTimeframe, allDates: string[] = []): DateBucket[] {
+export function generateBucketsForTimeframe(
+  timeframe: ChartTimeframe,
+  allDates: string[] = [],
+  customRange?: CustomDateRange
+): DateBucket[] {
   const now = new Date();
   const todayISO = now.toISOString().split('T')[0];
 
@@ -131,6 +152,8 @@ export function generateBucketsForTimeframe(timeframe: ChartTimeframe, allDates:
   let cutoffDate = new Date(now);
   if (timeframe === '7D') {
     cutoffDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
+  } else if (timeframe === 'MTD') {
+    cutoffDate = new Date(now.getFullYear(), now.getMonth(), 1);
   } else if (timeframe === '1M') {
     cutoffDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 29);
   } else if (timeframe === 'YTD') {
@@ -157,7 +180,63 @@ export function generateBucketsForTimeframe(timeframe: ChartTimeframe, allDates:
     return buckets;
   }
 
-  // 2. For '1M': strictly the last 30 calendar days
+  // 2. For 'MTD': strictly from the 1st of the current month to today
+  if (timeframe === 'MTD') {
+    const buckets: DateBucket[] = [];
+    const daysCount = now.getDate();
+    const labelInterval = Math.ceil(daysCount / 7);
+    for (let i = 1; i <= daysCount; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth(), i);
+      const showLabel = daysCount <= 10 || (i - 1) % labelInterval === 0 || i === daysCount;
+      buckets.push(createDayBucket(d, showLabel));
+    }
+    return buckets;
+  }
+
+  // 3. For 'CUSTOM': between startDate and endDate (inclusive)
+  if (timeframe === 'CUSTOM') {
+    const defaultStart = formatLocalDateISO(new Date(now.getFullYear(), now.getMonth(), 1));
+    const defaultEnd = formatLocalDateISO(now);
+    const rawStart = customRange?.startDate || defaultStart;
+    const rawEnd = customRange?.endDate || defaultEnd;
+    const [startISO, endISO] = rawStart <= rawEnd ? [rawStart, rawEnd] : [rawEnd, rawStart];
+
+    const [sY, sM, sD] = startISO.split('-').map(Number);
+    const [eY, eM, eD] = endISO.split('-').map(Number);
+    const firstD = new Date(sY, sM - 1, sD);
+    const lastD = new Date(eY, eM - 1, eD);
+    const daySpan = Math.round((lastD.getTime() - firstD.getTime()) / 86400000) + 1;
+
+    if (daySpan <= 31) {
+      const buckets: DateBucket[] = [];
+      const labelInterval = Math.ceil(daySpan / 7);
+      for (let i = 0; i < daySpan; i++) {
+        const d = new Date(firstD.getFullYear(), firstD.getMonth(), firstD.getDate() + i);
+        const showLabel = daySpan <= 10 || i % labelInterval === 0 || i === daySpan - 1;
+        buckets.push(createDayBucket(d, showLabel));
+      }
+      return buckets;
+    }
+
+    const rangeDates = Array.from(
+      new Set(allDates.map(normalizeDateToISO).filter((dt) => dt && dt >= startISO && dt <= endISO))
+    ).sort();
+
+    if (rangeDates.length === 0) {
+      return [createDayBucket(firstD, true), createDayBucket(lastD, true)];
+    }
+
+    const totalCount = rangeDates.length;
+    const labelInterval = Math.max(1, Math.ceil(totalCount / 10));
+    return rangeDates.map((dateStr, idx) => {
+      const parts = dateStr.split('-').map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      const showLabel = idx % labelInterval === 0 || idx === totalCount - 1;
+      return createDayBucket(d, showLabel);
+    });
+  }
+
+  // 4. For '1M': strictly the last 30 calendar days
   if (timeframe === '1M') {
     const buckets: DateBucket[] = [];
     const daysCount = 30;

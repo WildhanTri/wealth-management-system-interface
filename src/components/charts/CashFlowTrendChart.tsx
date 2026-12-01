@@ -10,6 +10,8 @@ import {
 } from 'lucide-react';
 import {
   ChartTimeframe,
+  CustomDateRange,
+  formatLocalDateISO,
   generateBucketsForTimeframe,
   normalizeDateToISO,
   isDateInBucket,
@@ -29,11 +31,22 @@ export const CashFlowTrendChart: React.FC<CashFlowTrendChartProps> = ({
   style,
 }) => {
   const [timeframe, setTimeframe] = useState<ChartTimeframe>('7D');
+  const [customRange, setCustomRange] = useState<CustomDateRange>(() => {
+    const now = new Date();
+    return {
+      startDate: formatLocalDateISO(new Date(now.getFullYear(), now.getMonth(), 1)),
+      endDate: formatLocalDateISO(now),
+    };
+  });
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   // Generate buckets for selected timeframe
   const allTxDates = transactions.map((t) => t.date);
-  const buckets = generateBucketsForTimeframe(timeframe, allTxDates);
+  const buckets = generateBucketsForTimeframe(
+    timeframe,
+    allTxDates,
+    timeframe === 'CUSTOM' ? customRange : undefined
+  );
 
   // Populate inflow, outflow, and net per bucket
   const bucketData = buckets.map((bucket) => {
@@ -153,14 +166,100 @@ export const CashFlowTrendChart: React.FC<CashFlowTrendChartProps> = ({
               </span>
             </div>
             <p style={{ fontSize: '11px', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
-              Daily inflow vs outflow comparison across {timeframe}
+              Daily inflow vs outflow comparison across{' '}
+              {timeframe === 'CUSTOM' ? `${customRange.startDate} to ${customRange.endDate}` : timeframe}
             </p>
           </div>
         </div>
 
         {/* Timeframe Selector */}
-        <TimeframeSelector value={timeframe} onChange={setTimeframe} size="sm" />
+        <TimeframeSelector value={timeframe} onChange={setTimeframe} size="sm" showCustom />
       </div>
+
+      {/* Custom Date Range Inputs */}
+      {timeframe === 'CUSTOM' && (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'flex-end',
+            flexWrap: 'wrap',
+            gap: '8px',
+          }}
+        >
+          <label
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              fontSize: '11px',
+              fontWeight: 600,
+              color: 'var(--text-secondary)',
+            }}
+          >
+            <span>Start Date</span>
+            <input
+              type="date"
+              aria-label="Start Date"
+              value={customRange.startDate}
+              max={customRange.endDate || undefined}
+              onChange={(e) => {
+                const startDate = e.target.value;
+                setCustomRange((prev) => ({
+                  startDate,
+                  endDate: prev.endDate && startDate > prev.endDate ? startDate : prev.endDate,
+                }));
+              }}
+              style={{
+                padding: '4px 8px',
+                fontSize: '11px',
+                fontWeight: 600,
+                color: 'var(--text-primary)',
+                background: 'var(--bg-chip)',
+                border: '1px solid var(--border-light)',
+                borderRadius: '6px',
+                outline: 'none',
+              }}
+            />
+          </label>
+          <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>–</span>
+          <label
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              fontSize: '11px',
+              fontWeight: 600,
+              color: 'var(--text-secondary)',
+            }}
+          >
+            <span>End Date</span>
+            <input
+              type="date"
+              aria-label="End Date"
+              value={customRange.endDate}
+              min={customRange.startDate || undefined}
+              onChange={(e) => {
+                const endDate = e.target.value;
+                setCustomRange((prev) => ({
+                  startDate: prev.startDate && endDate < prev.startDate ? endDate : prev.startDate,
+                  endDate,
+                }));
+              }}
+              style={{
+                padding: '4px 8px',
+                fontSize: '11px',
+                fontWeight: 600,
+                color: 'var(--text-primary)',
+                background: 'var(--bg-chip)',
+                border: '1px solid var(--border-light)',
+                borderRadius: '6px',
+                outline: 'none',
+              }}
+            />
+          </label>
+        </div>
+      )}
 
       {/* KPI Stats Strip */}
       <div
