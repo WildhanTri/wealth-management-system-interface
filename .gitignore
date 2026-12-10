@@ -1,4 +1,4 @@
-# Logs
+ # Logs
 logs
 *.log
 npm-debug.log*
@@ -26,3 +26,12 @@ dist-ssr
 .env
 
 .master-md
+
+
+firebase.json
+.firebaserc
+deploy.cjs
+.firebase/
+
+firebase-config.json
+firebase-dev.json

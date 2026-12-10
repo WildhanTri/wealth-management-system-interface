@@ -7,9 +7,12 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy-dev": "vite build && node deploy.cjs dev",
+    "deploy-prod": "vite build && node deploy.cjs prod"
   },
   "dependencies": {
+    "@dataconnect/generated": "file:src/dataconnect-generated",
     "@reduxjs/toolkit": "^2.13.0",
     "canvas-confetti": "^1.9.4",
     "crypto-js": "^4.2.0",
