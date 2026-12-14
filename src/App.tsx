@@ -14,6 +14,7 @@ import {
   setFinancialTargets,
   setDebts,
 } from './store/slices/planningSlice';
+import { setWatchlistState } from './store/slices/watchlistSlice';
 import { initializeAppState } from './services/appInit';
 import { apiService } from './services/apiService';
 import { AuthScreen } from './components/auth/AuthScreen';
@@ -33,6 +34,7 @@ import {
   Calendar,
   Target,
   CreditCard,
+  LineChart,
 } from 'lucide-react';
 import './App.css';
 import appLogo from './assets/logo.png';
@@ -41,6 +43,8 @@ import appLogo from './assets/logo.png';
 import { BerandaTab } from './components/tabs/BerandaTab';
 import { TransaksiTab } from './components/tabs/TransaksiTab';
 import { AssetTab } from './components/tabs/AssetTab';
+import { WatchlistTab } from './components/tabs/WatchlistTab';
+import { StockDetailPage } from './components/tabs/StockDetailPage';
 import { ProfileTab } from './components/tabs/ProfileTab';
 import { FinancialPlanningTab } from './components/tabs/planning/FinancialPlanningTab';
 
@@ -50,7 +54,7 @@ import { AddAssetModal } from './components/AddAssetModal';
 import { OnboardingModal } from './components/OnboardingModal';
 import { SecretDBInspector } from './components/dev/SecretDBInspector';
 
-type TabType = 'Beranda' | 'Transaksi' | 'Planning' | 'Asset' | 'Profile';
+type TabType = 'Beranda' | 'Transaksi' | 'Planning' | 'Asset' | 'Watchlist' | 'Profile';
 
 export function App() {
   const dispatch = useAppDispatch();
@@ -70,6 +74,7 @@ export function App() {
       return 'Planning';
     }
     if (p.startsWith('/asset') || p.startsWith('/net-worth')) return 'Asset';
+    if (p.startsWith('/watchlist') || p.startsWith('/stocks')) return 'Watchlist';
     if (p.startsWith('/profile')) return 'Profile';
     return 'Beranda';
   };
@@ -89,6 +94,9 @@ export function App() {
         break;
       case 'Asset':
         navigate('/assets');
+        break;
+      case 'Watchlist':
+        navigate('/watchlist');
         break;
       case 'Profile':
         navigate('/profile');
@@ -121,6 +129,7 @@ export function App() {
   const revenueStreams = useAppSelector((state) => state.planning.revenueStreams);
   const financialTargets = useAppSelector((state) => state.planning.financialTargets);
   const debts = useAppSelector((state) => state.planning.debts);
+  const watchlistItems = useAppSelector((state) => state.watchlist.items);
 
   const [isPlanningMenuOpen, setIsPlanningMenuOpen] = useState(false);
 
@@ -152,6 +161,12 @@ export function App() {
           if (data.financialTargets) dispatch(setFinancialTargets(data.financialTargets));
           if (data.debts) dispatch(setDebts(data.debts));
           dispatch(
+            setWatchlistState({
+              items: data.watchlistItems || [],
+              meta: data.watchlistMeta || null,
+            })
+          );
+          dispatch(
             setQuarantineState({
               quarantineItems: data.quarantineItems,
               savedMoneyTotal: data.savedMoneyTotal,
@@ -164,6 +179,12 @@ export function App() {
           if (data.fixedCosts) dispatch(setFixedCosts(data.fixedCosts));
           if (data.financialTargets) dispatch(setFinancialTargets(data.financialTargets));
           if (data.debts) dispatch(setDebts(data.debts));
+          dispatch(
+            setWatchlistState({
+              items: data.watchlistItems || [],
+              meta: data.watchlistMeta || null,
+            })
+          );
           dispatch(setHydrated({ profile: data.profile || null, isOnboarded: data.isOnboarded }));
         }
       })
@@ -448,6 +469,17 @@ export function App() {
               <span className="sidebar-label">Wealth & Assets</span>
               <span className="sidebar-nav-badge">{assets.length}</span>
             </button>
+
+            <button
+              onClick={() => navigate('/watchlist')}
+              className={`sidebar-nav-item ${activeTab === 'Watchlist' ? 'active' : ''}`}
+            >
+              <LineChart size={18} />
+              <span className="sidebar-label">Stock Watchlist</span>
+              {watchlistItems.length > 0 && (
+                <span className="sidebar-nav-badge">{watchlistItems.length}</span>
+              )}
+            </button>
           </nav>
         </div>
 
@@ -575,7 +607,29 @@ export function App() {
       {/* 2. STICKY TOPBAR HEADER                                                   */}
       {/* ========================================================================= */}
       <header className="app-topbar">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>
+        <div className="mobile-topbar-brand" onClick={handleSecretBrandClick}>
+          <div
+            style={{
+              width: '30px',
+              height: '30px',
+              borderRadius: '8px',
+              background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(240, 253, 244, 0.98) 100%)',
+              border: '1px solid var(--border-subtle)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '3px',
+              flexShrink: 0,
+            }}
+          >
+            <img src={appLogo} alt="Crescent Wealth" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+          </div>
+          <span style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            Crescent Wealth
+          </span>
+        </div>
+
+        <div className="topbar-date-label" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>
           <Calendar size={14} color="var(--primary)" />
           <span>
             {new Date().toLocaleDateString('en-US', {
@@ -676,6 +730,9 @@ export function App() {
               element={<AssetTab onOpenAddAsset={() => setIsAddAssetOpen(true)} />}
             />
             <Route path="/net-worth" element={<Navigate to="/assets" replace />} />
+            <Route path="/watchlist" element={<WatchlistTab />} />
+            <Route path="/watchlist/:ticker" element={<StockDetailPage />} />
+            <Route path="/stocks" element={<Navigate to="/watchlist" replace />} />
             <Route
               path="/profile"
               element={
@@ -731,6 +788,14 @@ export function App() {
         >
           <Layers size={19} />
           <span>Assets</span>
+        </button>
+
+        <button
+          onClick={() => navigate('/watchlist')}
+          className={`mobile-nav-btn ${activeTab === 'Watchlist' ? 'active' : ''}`}
+        >
+          <LineChart size={19} />
+          <span>Stocks</span>
         </button>
 
         <button

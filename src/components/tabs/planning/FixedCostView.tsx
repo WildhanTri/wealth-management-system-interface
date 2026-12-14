@@ -803,7 +803,7 @@ export const FixedCostView: React.FC = () => {
       </div>
 
       {/* Monthly Settlement Metric Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '14px' }}>
         {/* Total Obligation */}
         <div
           style={{
@@ -947,7 +947,7 @@ export const FixedCostView: React.FC = () => {
       >
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
           {/* Search Bar */}
-          <div style={{ position: 'relative', flex: 1, minWidth: '220px' }}>
+          <div style={{ position: 'relative', flex: 1, minWidth: 'min(220px, 100%)' }}>
             <Search
               size={16}
               style={{
@@ -1203,7 +1203,7 @@ export const FixedCostView: React.FC = () => {
                   }}
                 >
                   {/* Left Side: Drag handle + Checkbox + Information */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: '240px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: 'min(240px, 100%)' }}>
                     <div
                       style={{
                         display: 'flex',

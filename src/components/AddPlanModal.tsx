@@ -433,7 +433,7 @@ export const AddPlanModal: React.FC<AddPlanModalProps> = ({
             >
               Plan Priority Level
             </label>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px' }}>
+            <div className="responsive-grid-3" style={{ gap: '8px' }}>
               {PRIORITY_OPTIONS.map((opt) => {
                 const isSelected = priority === opt.value;
                 const getColors = () => {

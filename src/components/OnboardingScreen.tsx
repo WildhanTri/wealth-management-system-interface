@@ -287,7 +287,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onFinish }) 
             Live Diagnostic Preview
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginTop: '12px' }}>
+          <div className="responsive-grid-2" style={{ gap: '12px', marginTop: '12px' }}>
             <div>
               <div style={{ fontSize: '10px', color: '#8A9E94' }}>Value of 1 Working Hour:</div>
               <div style={{ fontSize: '14px', fontWeight: 800, color: '#FFFFFF', marginTop: '2px' }} className="tabular-nums">
@@ -430,7 +430,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onFinish }) 
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '14px' }}>
+              <div className="responsive-grid-1-2" style={{ gap: '14px' }}>
                 <NumberInput
                   label="Age (Years)"
                   value={age}
@@ -483,7 +483,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onFinish }) 
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+              <div className="responsive-grid-2" style={{ gap: '14px' }}>
                 <label
                   style={{
                     padding: '14px 16px',
@@ -556,7 +556,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onFinish }) 
                 prefix="Rp"
               />
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+              <div className="responsive-grid-2" style={{ gap: '14px' }}>
                 <CurrencyInput
                   label="Monthly Debt Repayments (Mortgage, Loans, Credit)"
                   value={monthlyInstallments}
@@ -589,7 +589,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onFinish }) 
                   <Zap size={15} />
                   Life Energy &amp; Debt Calibration
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginTop: '12px' }}>
+                <div className="responsive-grid-2" style={{ gap: '14px', marginTop: '12px' }}>
                   <div>
                     <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>Value of 1 Hour Worked:</span>
                     <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-primary)', marginTop: '2px' }} className="tabular-nums">

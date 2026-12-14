@@ -591,7 +591,7 @@ export const AssetTab: React.FC<AssetTabProps> = ({ onOpenAddAsset }) => {
           </div>
 
           {/* 5 Toggle Pills */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '10px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '10px' }}>
             {/* 1. Cash & Liquid */}
             <button
               type="button"
@@ -875,9 +875,8 @@ export const AssetTab: React.FC<AssetTabProps> = ({ onOpenAddAsset }) => {
 
         {/* 3 Metric Columns in Hero */}
         <div
+          className="responsive-grid-3"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
             gap: '16px',
             marginTop: '20px',
             paddingTop: '16px',
@@ -916,6 +915,7 @@ export const AssetTab: React.FC<AssetTabProps> = ({ onOpenAddAsset }) => {
 
       {/* Segmented View Switcher */}
       <div
+        className="responsive-pill-bar"
         style={{
           display: 'inline-flex',
           background: '#EAEFEA',
@@ -1012,7 +1012,7 @@ export const AssetTab: React.FC<AssetTabProps> = ({ onOpenAddAsset }) => {
               boxShadow: 'var(--shadow-xs)',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, minWidth: '240px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, minWidth: 'min(240px, 100%)', flexWrap: 'wrap' }}>
               {/* Card search input */}
               <div
                 style={{
@@ -1024,7 +1024,7 @@ export const AssetTab: React.FC<AssetTabProps> = ({ onOpenAddAsset }) => {
                   background: 'var(--bg-app)',
                   border: '1px solid var(--border-light)',
                   flex: 1,
-                  minWidth: '200px',
+                  minWidth: 'min(200px, 100%)',
                   maxWidth: '320px',
                 }}
               >
@@ -1919,7 +1919,7 @@ export const AssetTab: React.FC<AssetTabProps> = ({ onOpenAddAsset }) => {
       {activeView === 'snapshots' && (
         <div className="bento-grid" style={{ alignItems: 'start' }}>
           {/* Left Column: Growth Chart (Sticky) */}
-          <div className="col-span-5" style={{ display: 'flex', flexDirection: 'column', gap: '16px', position: 'sticky', top: '88px' }}>
+          <div className="col-span-5 sticky-desktop-col" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <AssetGrowthLineChart
               snapshots={effectiveSnapshots}
               getValue={getSnapshotFilteredValue}
@@ -2187,7 +2187,7 @@ export const AssetTab: React.FC<AssetTabProps> = ({ onOpenAddAsset }) => {
                     </div>
 
                     {/* Bottom Row: Breakdown Pills */}
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', fontSize: '11px' }}>
+                    <div className="responsive-grid-3" style={{ gap: '8px', fontSize: '11px' }}>
                       <div style={{ background: '#FFFFFF', border: '1px solid var(--border-light)', padding: '8px 10px', borderRadius: '6px' }}>
                         <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '10px' }}>Liquid Cash</span>
                         <strong className="tabular-nums" style={{ color: 'var(--emerald)' }}>{formatRupiah(snap.totalCash)}</strong>

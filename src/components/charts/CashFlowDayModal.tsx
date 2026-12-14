@@ -150,9 +150,8 @@ export const CashFlowDayModal: React.FC<CashFlowDayModalProps> = ({
 
           {/* Day KPI Summary */}
           <div
+            className="responsive-grid-3"
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(3, 1fr)',
               gap: '10px',
               padding: '12px 20px',
               background: 'var(--bg-chip)',

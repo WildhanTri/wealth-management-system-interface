@@ -195,7 +195,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({ onRestartOnboarding, onS
               <span>Financial Parameters &amp; Work Energy</span>
             </h3>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+            <div className="responsive-grid-2" style={{ gap: '12px' }}>
               <div style={{ padding: '12px 14px', borderRadius: 'var(--radius-md)', background: 'var(--bg-chip)', border: '1px solid var(--border-light)' }}>
                 <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Monthly Net Income</span>
                 <p className="tabular-nums" style={{ fontSize: '15px', fontWeight: 800, color: 'var(--text-primary)', marginTop: '3px' }}>
@@ -280,7 +280,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({ onRestartOnboarding, onS
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+            <div className="responsive-grid-2" style={{ gap: '10px' }}>
               <button
                 type="button"
                 onClick={() => setIsChangePasswordOpen(true)}

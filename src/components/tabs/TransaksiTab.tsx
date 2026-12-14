@@ -274,7 +274,7 @@ export const TransaksiTab: React.FC<TransaksiTabProps> = ({ onOpenAddTx }) => {
       {/* 2. CASH FLOW (Desktop Master-Detail 4 + 8) */}
       <div className="bento-grid" style={{ alignItems: 'start' }}>
         {/* Left Column: Cash Flow Overview & Filters (Sticky Desktop) */}
-        <div className="col-span-4" style={{ display: 'flex', flexDirection: 'column', gap: '16px', position: 'sticky', top: '88px' }}>
+        <div className="col-span-4 sticky-desktop-col" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {/* 1. Master Consolidated Net Cash Flow Card */}
           <div
             className="glass"
@@ -344,9 +344,8 @@ export const TransaksiTab: React.FC<TransaksiTabProps> = ({ onOpenAddTx }) => {
 
             {/* Inflow vs Outflow Mini Pillars */}
             <div
+              className="responsive-grid-2"
               style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
                 gap: '8px',
                 marginTop: '14px',
                 paddingTop: '12px',

@@ -201,7 +201,7 @@ export const FinancialPlanningTab: React.FC<FinancialPlanningTabProps> = ({
           </div>
 
           {/* Allocation Ratio Bar & Legend */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', minWidth: '280px', flex: '1', maxWidth: '440px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', minWidth: 'min(280px, 100%)', flex: '1', maxWidth: '440px' }}>
             <div
               style={{
                 display: 'flex',
@@ -298,7 +298,7 @@ export const FinancialPlanningTab: React.FC<FinancialPlanningTabProps> = ({
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(155px, 100%), 1fr))',
             gap: '12px',
             paddingTop: '16px',
             borderTop: '1px solid var(--border-light)',
@@ -568,6 +568,7 @@ export const FinancialPlanningTab: React.FC<FinancialPlanningTabProps> = ({
       {/* 2. SUB-NAVIGATION PILL SWITCHER                                           */}
       {/* ========================================================================= */}
       <div
+        className="responsive-pill-bar"
         style={{
           display: 'flex',
           alignItems: 'center',

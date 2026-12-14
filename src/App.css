@@ -485,6 +485,62 @@
   align-items: stretch;
 }
 
+.bento-grid > * {
+  min-width: 0;
+}
+
+/* Responsive Layout Utility Classes */
+.sticky-desktop-col {
+  position: static;
+}
+
+@media (min-width: 1024px) {
+  .sticky-desktop-col {
+    position: sticky;
+    top: 88px;
+  }
+}
+
+.responsive-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.responsive-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.responsive-grid-1-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.responsive-grid-4-to-2 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.responsive-pill-bar {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.responsive-pill-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.responsive-pill-bar > button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mobile-topbar-brand {
+  display: none;
+}
+
 .col-span-12 { grid-column: span 12; }
 .col-span-8  { grid-column: span 8; }
 .col-span-7  { grid-column: span 7; }
@@ -902,7 +958,7 @@
 @media (max-width: 767px) {
   .app-shell {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 60px minmax(0, 1fr);
+    grid-template-rows: 58px minmax(0, 1fr);
     grid-template-areas:
       "topbar"
       "main";
@@ -912,16 +968,51 @@
     display: none;
   }
 
+  .app-topbar {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .mobile-topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .topbar-date-label {
+    display: none !important;
+  }
+
   .topbar-status-pill {
-    display: none;
+    padding: 4px 10px;
+    font-size: 11px;
+    gap: 6px;
   }
 
   .app-main-workspace {
-    padding: 16px 16px 90px;
+    padding: 14px 12px calc(86px + env(safe-area-inset-bottom));
+    scrollbar-gutter: auto;
+  }
+
+  .workspace-container {
+    gap: 16px;
   }
 
   .bento-grid {
-    gap: 16px;
+    gap: 14px;
+  }
+
+  .bento-card {
+    padding: 16px !important;
+    border-radius: 16px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .glass {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .col-span-3,
@@ -940,7 +1031,8 @@
     bottom: 0;
     left: 0;
     right: 0;
-    height: var(--mobile-nav-height);
+    min-height: 64px;
+    height: auto;
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
@@ -948,7 +1040,7 @@
     box-shadow: 0 -4px 20px rgba(24, 47, 36, 0.05);
     justify-content: space-around;
     align-items: center;
-    padding: 0 10px 4px;
+    padding: 6px 6px max(8px, env(safe-area-inset-bottom));
     z-index: 100;
   }
 
@@ -963,6 +1055,7 @@
     font-size: 10px;
     font-weight: 600;
     padding: 6px 2px;
+    min-width: 0;
   }
 
   .mobile-nav-btn.active {
@@ -970,14 +1063,57 @@
   }
 
   .onboarding-desktop-viewport {
-    padding: 0;
+    padding: 14px;
+  }
+
+  .auth-card {
+    padding: 26px 20px !important;
   }
 
   .onboarding-desktop-canvas {
     grid-template-columns: 1fr;
-    height: 100dvh;
-    min-height: 100dvh;
-    border-radius: 0;
-    border: none;
+    height: auto;
+    min-height: calc(100dvh - 28px);
+    max-height: none;
+    border-radius: var(--radius-lg);
+  }
+
+  .modal-backdrop {
+    height: 100dvh !important;
+    padding: 10px !important;
+  }
+
+  .modal-container {
+    max-height: 92dvh !important;
+    border-radius: 18px !important;
+  }
+
+  .modal-header {
+    padding: 14px 16px !important;
+  }
+
+  .modal-body {
+    padding: 16px !important;
+    gap: 14px !important;
+  }
+
+  .modal-actions {
+    flex-wrap: wrap !important;
+  }
+}
+
+/* Narrow Mobile (< 640px): Collapse fixed multi-column grids cleanly */
+@media (max-width: 639px) {
+  .responsive-grid-3,
+  .responsive-grid-1-2 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .responsive-grid-2 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .responsive-grid-4-to-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }

@@ -169,9 +169,8 @@ export const AssetBuilderStep: React.FC<AssetBuilderStepProps> = ({ assets, onCh
 
         {/* Tier Subtotals */}
         <div
+          className="responsive-grid-3"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
             gap: '8px',
             marginTop: '12px',
             paddingTop: '12px',

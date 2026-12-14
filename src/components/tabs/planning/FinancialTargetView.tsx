@@ -501,7 +501,7 @@ export const FinancialTargetView: React.FC = () => {
       </div>
 
       {/* Aggregate Metrics Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '14px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(210px, 100%), 1fr))', gap: '14px' }}>
         {/* Total Target Goal */}
         <div
           style={{
@@ -819,7 +819,7 @@ export const FinancialTargetView: React.FC = () => {
         {/* Row 2: Search Bar & Status/Priority Pills */}
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
           {/* Search */}
-          <div style={{ position: 'relative', flex: 1, minWidth: '220px' }}>
+          <div style={{ position: 'relative', flex: 1, minWidth: 'min(220px, 100%)' }}>
             <Search
               size={16}
               style={{
@@ -1018,7 +1018,7 @@ export const FinancialTargetView: React.FC = () => {
       </div>
 
       {/* Target Cards Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(330px, 1fr))', gap: '16px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(330px, 100%), 1fr))', gap: '16px' }}>
         {filteredTargets.length === 0 ? (
           <div
             style={{
@@ -1344,7 +1344,7 @@ export const FinancialTargetView: React.FC = () => {
                     </div>
 
                     {/* Metric Value Boxes */}
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                    <div className="responsive-grid-2" style={{ gap: '8px' }}>
                       <div
                         style={{
                           padding: '10px 12px',

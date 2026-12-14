@@ -269,7 +269,7 @@ export const AddDebtModal: React.FC<AddDebtModalProps> = ({
           </div>
 
           {/* Category & Lender */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="responsive-grid-2" style={{ gap: '12px' }}>
             <div className="form-group">
               <label className="form-label">Debt Category</label>
               <CustomSelect
@@ -304,7 +304,7 @@ export const AddDebtModal: React.FC<AddDebtModalProps> = ({
           </div>
 
           {/* Total Debt & Current Remaining */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="responsive-grid-2" style={{ gap: '12px' }}>
             <div className="form-group">
               <label className="form-label">
                 Total Debt (Principal) <span style={{ color: 'var(--rose)' }}>*</span>
@@ -329,7 +329,7 @@ export const AddDebtModal: React.FC<AddDebtModalProps> = ({
           </div>
 
           {/* Monthly Payment & Interest Rate */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <div className="responsive-grid-2" style={{ gap: '12px' }}>
             <div className="form-group">
               <label className="form-label">Monthly Installment (Optional)</label>
               <CurrencyInput

@@ -416,7 +416,7 @@ export const AssetSnapshotModal: React.FC<AssetSnapshotModalProps> = ({
               {formatRupiah(totalNetWorth)}
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', marginTop: '10px', paddingTop: '10px', borderTop: '1px solid rgba(72, 176, 125, 0.2)' }}>
+            <div className="responsive-grid-3" style={{ gap: '8px', marginTop: '10px', paddingTop: '10px', borderTop: '1px solid rgba(72, 176, 125, 0.2)' }}>
               <div>
                 <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Liquid Cash</span>
                 <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--emerald)', marginTop: '1px' }}>
@@ -501,7 +501,7 @@ export const AssetSnapshotModal: React.FC<AssetSnapshotModalProps> = ({
                     fontFamily: 'inherit',
                   }}
                 />
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                <div className="responsive-grid-2" style={{ gap: '8px' }}>
                   <select
                     value={newItemClass}
                     onChange={(e) => {

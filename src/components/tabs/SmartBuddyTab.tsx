@@ -226,7 +226,7 @@ export const SmartBuddyTab: React.FC = () => {
       {/* Two-Column Workbench (5 + 7) */}
       <div className="bento-grid" style={{ alignItems: 'start' }}>
         {/* Left Column: Form & Live Preview (Sticky) */}
-        <div className="col-span-5" style={{ display: 'flex', flexDirection: 'column', gap: '16px', position: 'sticky', top: '88px' }}>
+        <div className="col-span-5 sticky-desktop-col" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div
             className="glass"
             style={{
@@ -274,7 +274,7 @@ export const SmartBuddyTab: React.FC = () => {
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '12px' }}>
+              <div className="responsive-grid-2" style={{ gap: '12px' }}>
                 <CurrencyInput
                   label="Estimated Price"
                   placeholder="e.g. 750,000"
@@ -304,7 +304,7 @@ export const SmartBuddyTab: React.FC = () => {
                 <label style={{ fontSize: '11.5px', color: 'var(--text-secondary)', fontWeight: 600, display: 'block', marginBottom: '6px' }}>
                   Urgency Level
                 </label>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
+                <div className="responsive-grid-3" style={{ gap: '8px' }}>
                   <button
                     type="button"
                     onClick={() => setUrgency('wants')}
@@ -439,7 +439,7 @@ export const SmartBuddyTab: React.FC = () => {
                 </div>
 
                 {/* Action Buttons for this item */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginTop: '16px' }}>
+                <div className="responsive-grid-2" style={{ gap: '10px', marginTop: '16px' }}>
                   <button
                     onClick={handleAddToQuarantine}
                     style={{

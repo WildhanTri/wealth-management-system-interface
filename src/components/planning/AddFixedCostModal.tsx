@@ -243,7 +243,7 @@ export const AddFixedCostModal: React.FC<AddFixedCostModalProps> = ({
           </div>
 
           {/* Amount & Due Day in 2 Columns */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+          <div className="responsive-grid-2" style={{ gap: '14px' }}>
             <div className="form-group">
               <label className="form-label">
                 <DollarSign size={14} />

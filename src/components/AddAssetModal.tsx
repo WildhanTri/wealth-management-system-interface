@@ -318,7 +318,7 @@ export const AddAssetModal: React.FC<AddAssetModalProps> = ({ isOpen, onClose, a
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '8px' }}>
                 Physical Asset Sub-Category
               </label>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+              <div className="responsive-grid-2" style={{ gap: '10px' }}>
                 <button
                   type="button"
                   onClick={() => setAppreciationType('appreciating')}
@@ -383,7 +383,7 @@ export const AddAssetModal: React.FC<AddAssetModalProps> = ({ isOpen, onClose, a
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '12px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(160px, 100%), 1fr))', gap: '12px' }}>
             <div>
               <CustomSelect<LiquidityTier>
                 label="Liquidity Classification"

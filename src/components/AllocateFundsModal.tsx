@@ -221,7 +221,7 @@ export const AllocateFundsModal: React.FC<AllocateFundsModalProps> = ({
             <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-secondary)', display: 'block', marginBottom: '6px' }}>
               Quick Add Presets:
             </span>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px' }}>
+            <div className="responsive-grid-4-to-2" style={{ gap: '6px' }}>
               {PRESET_AMOUNTS.map((amt) => (
                 <button
                   key={amt}

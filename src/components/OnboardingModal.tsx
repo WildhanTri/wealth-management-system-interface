@@ -215,7 +215,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ isOpen, onClos
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '12px' }}>
+              <div className="responsive-grid-1-2" style={{ gap: '12px' }}>
                 <NumberInput
                   label="Age (Years)"
                   value={age}
@@ -265,7 +265,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ isOpen, onClos
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginTop: '6px' }}>
+              <div className="responsive-grid-2" style={{ gap: '12px', marginTop: '6px' }}>
                 <label
                   style={{
                     padding: '12px',
@@ -336,7 +336,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ isOpen, onClos
                 prefix="Rp"
               />
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '12px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(210px, 100%), 1fr))', gap: '12px' }}>
                 <CurrencyInput
                   label="Total Monthly Debt Installments (Mortgages, Vehicle, Loans)"
                   value={monthlyInstallments}

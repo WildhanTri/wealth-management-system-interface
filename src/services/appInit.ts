@@ -9,6 +9,8 @@ import {
   FixedCostItem,
   FinancialTargetItem,
   DebtItem,
+  WatchlistItem,
+  WatchlistMeta,
 } from '../types';
 import { apiService } from './apiService';
 
@@ -24,6 +26,8 @@ export interface AppInitState {
   fixedCosts: FixedCostItem[];
   financialTargets: FinancialTargetItem[];
   debts: DebtItem[];
+  watchlistItems: WatchlistItem[];
+  watchlistMeta: WatchlistMeta | null;
   savedMoneyTotal: number;
   preventedCount: number;
   isBackendConnected: boolean;
@@ -54,6 +58,7 @@ export async function initializeAppState(): Promise<AppInitState> {
       fixedCostRes,
       targetRes,
       debtRes,
+      watchlistRes,
     ] = await Promise.all([
       apiService.getProfile(),
       apiService.getAssets(),
@@ -65,6 +70,7 @@ export async function initializeAppState(): Promise<AppInitState> {
       apiService.getFixedCosts(),
       apiService.getFinancialTargets(),
       apiService.getDebts(),
+      apiService.getWatchlist(),
     ]);
 
     const profile = profileRes.data?.profile || null;
@@ -208,6 +214,13 @@ export async function initializeAppState(): Promise<AppInitState> {
       updatedAt: s.updatedAt ? new Date(s.updatedAt).getTime() : Date.now(),
     }));
 
+    const watchlistItems: WatchlistItem[] = Array.isArray(watchlistRes.data)
+      ? watchlistRes.data
+      : [];
+    const watchlistMeta: WatchlistMeta | null = watchlistRes.meta
+      ? (watchlistRes.meta as WatchlistMeta)
+      : null;
+
     const savedMoneyTotal = quarantineRes.meta?.savedMoneyTotal || 0;
     const preventedCount = quarantineRes.meta?.preventedCount || 0;
 
@@ -223,6 +236,8 @@ export async function initializeAppState(): Promise<AppInitState> {
       fixedCosts,
       financialTargets,
       debts,
+      watchlistItems,
+      watchlistMeta,
       savedMoneyTotal,
       preventedCount,
       isBackendConnected: true,
@@ -324,6 +339,8 @@ function createEmptyState(isConnected: boolean): AppInitState {
     fixedCosts: [],
     financialTargets: [],
     debts: [],
+    watchlistItems: [],
+    watchlistMeta: null,
     savedMoneyTotal: 0,
     preventedCount: 0,
     isBackendConnected: isConnected,

@@ -154,7 +154,7 @@ export const BerandaTab: React.FC<BerandaTabProps> = ({ onNavigateTab, onOpenAdd
           padding: '24px 28px',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', minWidth: '280px', flex: 1 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', minWidth: 'min(280px, 100%)', flex: 1 }}>
           <div
             style={{
               width: '52px',
@@ -742,7 +742,7 @@ export const BerandaTab: React.FC<BerandaTabProps> = ({ onNavigateTab, onOpenAdd
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(310px, 100%), 1fr))',
               gap: '12px',
             }}
           >
@@ -842,9 +842,8 @@ export const BerandaTab: React.FC<BerandaTabProps> = ({ onNavigateTab, onOpenAdd
 
                   {/* 3 Metric Pills: Target, Sisa Target, Deadline */}
                   <div
+                    className="responsive-grid-3"
                     style={{
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(3, 1fr)',
                       gap: '8px',
                       padding: '10px 12px',
                       background: '#FFFFFF',

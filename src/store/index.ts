@@ -8,6 +8,7 @@ import decisionReducer from './slices/decisionSlice';
 import snapshotReducer from './slices/snapshotSlice';
 import planReducer from './slices/planSlice';
 import planningReducer from './slices/planningSlice';
+import watchlistReducer from './slices/watchlistSlice';
 
 export const store = configureStore({
   reducer: {
@@ -19,6 +20,7 @@ export const store = configureStore({
     snapshot: snapshotReducer,
     plan: planReducer,
     planning: planningReducer,
+    watchlist: watchlistReducer,
   },
 });
 

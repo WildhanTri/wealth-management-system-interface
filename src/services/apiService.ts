@@ -11,6 +11,11 @@ import {
   FixedCostHistoryItem,
   FinancialTargetItem,
   DebtItem,
+  WatchlistItem,
+  MarketCatalogItem,
+  StockDetailPayload,
+  StockHistoryResult,
+  StockHistoryTimeframe,
 } from '../types';
 import { encryptPasswordPayload } from '../utils/crypto';
 
@@ -47,9 +52,10 @@ export interface ApiLogItem {
 async function request<T = any>(endpoint: string, options: RequestInit = {}): Promise<ApiResponse<T>> {
   const url = `${API_BASE_URL}${endpoint}`;
   const token = localStorage.getItem('crescent_auth_token');
-  
+
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
+    'ngrok-skip-browser-warning': 'true',
     ...(options.headers as Record<string, string> || {}),
   };
 
@@ -651,6 +657,85 @@ export const apiService = {
     request('/debts/reorder', {
       method: 'POST',
       body: JSON.stringify({ debtIds }),
+    }),
+
+  // =========================================================================
+  // STOCK WATCHLIST & PLUGGABLE MARKET DATA APIS
+  // =========================================================================
+
+  getWatchlist: (params?: { refresh?: boolean; search?: string }) => {
+    const query = new URLSearchParams();
+    if (params?.refresh) query.set('refresh', 'true');
+    if (params?.search) query.set('search', params.search);
+    const q = query.toString();
+    return request<WatchlistItem[]>(`/watchlist${q ? `?${q}` : ''}`);
+  },
+  getMarketCatalog: (params?: { refresh?: boolean; search?: string }) => {
+    const query = new URLSearchParams();
+    if (params?.refresh) query.set('refresh', 'true');
+    if (params?.search) query.set('search', params.search);
+    const q = query.toString();
+    return request<MarketCatalogItem[]>(`/watchlist/catalog${q ? `?${q}` : ''}`);
+  },
+  getStockDetail: (
+    ticker: string,
+    params?: { timeframe?: StockHistoryTimeframe; refresh?: boolean }
+  ) => {
+    const query = new URLSearchParams();
+    if (params?.timeframe) query.set('timeframe', params.timeframe);
+    if (params?.refresh) query.set('refresh', 'true');
+    const q = query.toString();
+    return request<StockDetailPayload>(
+      `/watchlist/stocks/${encodeURIComponent(ticker.toUpperCase())}${q ? `?${q}` : ''}`
+    );
+  },
+  getStockHistory: (
+    ticker: string,
+    params?: { timeframe?: StockHistoryTimeframe; refresh?: boolean }
+  ) => {
+    const query = new URLSearchParams();
+    if (params?.timeframe) query.set('timeframe', params.timeframe);
+    if (params?.refresh) query.set('refresh', 'true');
+    const q = query.toString();
+    return request<StockHistoryResult>(
+      `/watchlist/stocks/${encodeURIComponent(ticker.toUpperCase())}/history${q ? `?${q}` : ''}`
+    );
+  },
+  createWatchlistItem: (payload: {
+    ticker: string;
+    exchange?: string;
+    customName?: string | null;
+    targetBuyPrice?: number | null;
+    targetSellPrice?: number | null;
+    notes?: string | null;
+  }) =>
+    request<WatchlistItem>('/watchlist', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  updateWatchlistItem: (
+    id: string,
+    payload: {
+      exchange?: string;
+      customName?: string | null;
+      targetBuyPrice?: number | null;
+      targetSellPrice?: number | null;
+      notes?: string | null;
+      displayOrder?: number | null;
+    }
+  ) =>
+    request<WatchlistItem>(`/watchlist/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+  deleteWatchlistItem: (id: string) =>
+    request(`/watchlist/${id}`, {
+      method: 'DELETE',
+    }),
+  reorderWatchlistItems: (itemIds: string[]) =>
+    request('/watchlist/reorder', {
+      method: 'PUT',
+      body: JSON.stringify({ itemIds }),
     }),
 };
 

@@ -358,7 +358,7 @@ export const AddFinancialTargetModal: React.FC<AddFinancialTargetModalProps> = (
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(180px, 100%), 1fr))',
                 gap: '8px',
                 background: '#F1F5F3',
                 padding: '4px',
@@ -430,7 +430,7 @@ export const AddFinancialTargetModal: React.FC<AddFinancialTargetModalProps> = (
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(180px, 100%), 1fr))',
                 gap: '8px',
                 background: '#F1F5F3',
                 padding: '4px',
@@ -514,7 +514,7 @@ export const AddFinancialTargetModal: React.FC<AddFinancialTargetModalProps> = (
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))',
               gap: '14px',
             }}
           >
@@ -549,7 +549,7 @@ export const AddFinancialTargetModal: React.FC<AddFinancialTargetModalProps> = (
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))',
               gap: '14px',
             }}
           >
